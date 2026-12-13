@@ -2,7 +2,7 @@
 
 Kumpulan tool untuk mengendalikan mesin Windows lewat **telnet** dari Termux.
 
-Contoh target: `192.168.18.9` — host `KASIR-PC`, Windows 7, login `ITSUPPORT`.
+Target berupa mesin Windows di jaringan lokal yang dapat dijangkau via telnet. Host, user, dan password selalu diberikan lewat argumen CLI/env — tidak ada nilai aslinya di repo ini.
 
 ## Isi
 
@@ -21,10 +21,10 @@ python rc.py --host HOST --user USER --pw PW "perintah_windows"
 Contoh:
 
 ```bash
-python rc.py --host 192.168.18.9 --user ITSUPPORT --pw rahasia "hostname"
-python rc.py --host 192.168.18.9 --user ITSUPPORT --pw rahasia "dir C:\\"
-python rc.py --host 192.168.18.9 --user ITSUPPORT --pw rahasia "systeminfo"
-python rc.py --host 192.168.18.9 --user ITSUPPORT --pw rahasia "query session"
+python rc.py --host HOST --user USER --pw PW "hostname"
+python rc.py --host HOST --user USER --pw PW "dir C:\\"
+python rc.py --host HOST --user USER --pw PW "systeminfo"
+python rc.py --host HOST --user USER --pw PW "query session"
 ```
 
 > Credential **tidak** punya default di dalam kode. `--host`, `--user`, dan `--pw`
@@ -50,9 +50,9 @@ Nilai bisa diubah lewat flag CLI atau environment variable. Urutan prioritas:
 Contoh pakai env:
 
 ```bash
-export TELNET_HOST=10.0.0.5
-export TELNET_USER=admin
-export TELNET_PW=rahasia
+export TELNET_HOST=HOST
+export TELNET_USER=USER
+export TELNET_PW=PW
 python rc.py "ipconfig"
 ```
 
@@ -80,8 +80,8 @@ python rc.py "ipconfig"
 untuk ID session, biasanya `Console`):
 
 ```bash
-python rc.py --host 192.168.18.9 --user ITSUPPORT --pw rahasia "query session"
-python rc.py --host 192.168.18.9 --user ITSUPPORT --pw rahasia "msg 2 /time:60 /v Teks pesan"
+python rc.py --host HOST --user USER --pw PW "query session"
+python rc.py --host HOST --user USER --pw PW "msg 2 /time:60 /v Teks pesan"
 ```
 
 `/time:60` = popup tampil 60 detik lalu hilang otomatis.

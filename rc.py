@@ -2,8 +2,8 @@
 """Remote command runner over telnet (Windows).
 
 Usage:
-    python rc.py --host 192.168.18.9 --user ITSUPPORT --pw secret "whoami"
-    TELNET_HOST=192.168.18.9 TELNET_USER=ITSUPPORT TELNET_PW=secret \
+    python rc.py --host HOST --user USER --pw PW "whoami"
+    TELNET_HOST=HOST TELNET_USER=USER TELNET_PW=PW \
         python rc.py "dir C:\\"
 
 Config resolved in order: CLI flags > TELNET_* env vars > built-in defaults.
