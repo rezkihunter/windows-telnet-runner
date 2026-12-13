@@ -1,4 +1,4 @@
-# telnet-tools
+# windows-telnet-runner
 
 Kumpulan tool untuk mengendalikan mesin Windows lewat **telnet** dari Termux.
 
